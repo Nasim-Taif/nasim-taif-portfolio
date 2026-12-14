@@ -13,7 +13,7 @@ Vercel or Render.
 
 - Responsive portfolio homepage with animated page transitions.
 - About, contact, selected-work, and project detail pages.
-- Nishchinto, Pachok, TurfGo, and RENTACA project case studies with Behance links.
+- Nishchinto, DepotIQ, Pachok, and RENTACA project case studies with Behance links.
 - Protected `/admin` visual editor for profile, projects, services, process,
   contact details, and social links.
 - Project ordering, publication toggles, cover/detail image fields, tags, and

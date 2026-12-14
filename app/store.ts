@@ -14,7 +14,7 @@ function upgradeContent(content: Content): Content {
           about: defaultContent.profile.about,
         }
       : content.profile;
-  const projects = content.projects.map((project) => {
+  const projects = content.projects.filter((project) => project.id !== "turfgo").map((project) => {
     if (project.role === "UI/UX Designer") {
       return { ...project, role: defaultContent.projects.find((item) => item.id === project.id)?.role ?? project.role };
     }
@@ -35,6 +35,18 @@ function upgradeContent(content: Content): Content {
     if (pachok && currentPachok && !currentPachok.cover) {
       Object.assign(currentPachok, { cover: pachok.cover, detailImage: pachok.detailImage, year: pachok.year });
     }
+  }
+  const depotIQ = defaultContent.projects.find((project) => project.id === "depot-iq");
+  const currentDepotIQ = projects.find((project) => project.id === "depot-iq");
+  if (depotIQ) {
+    if (currentDepotIQ) {
+      if (!currentDepotIQ.cover) {
+        Object.assign(currentDepotIQ, { cover: depotIQ.cover, detailImage: depotIQ.detailImage });
+      }
+      projects.splice(projects.indexOf(currentDepotIQ), 1);
+    }
+    const nishchintoIndex = projects.findIndex((project) => project.id === "nishchinto");
+    projects.splice(nishchintoIndex < 0 ? 0 : nishchintoIndex + 1, 0, currentDepotIQ ?? depotIQ);
   }
   return {
     ...content,
